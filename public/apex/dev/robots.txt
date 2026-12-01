@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tigrbl.dev/sitemap.xml
