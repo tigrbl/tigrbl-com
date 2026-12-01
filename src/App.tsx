@@ -12,38 +12,48 @@ import { EcosystemView } from "./components/EcosystemView";
 import { ReleasesView } from "./components/ReleasesView";
 import { GetStartedView } from "./components/GetStartedView";
 import { ExamplesView } from "./components/ExamplesView";
-import { SEO } from "./components/SEO";
+import { routes, updatePageHead } from "./siteMetadata";
 
-export default function App() {
-  // Simple client-side router matching view states
-  const [currentView, setCurrentView] = useState<string>("home");
+function getRoute(path: string) {
+  const normalized = path.replace(/\/$/, "") || "/";
+  return routes.find((route) => route === normalized) || "/";
+}
+
+export default function App({ initialPath = typeof window === "undefined" ? "/" : window.location.pathname }: { initialPath?: string }) {
+  const [currentPath, setCurrentPath] = useState(() => getRoute(initialPath));
+  const currentView = currentPath === "/" ? "home" : currentPath.slice(1);
 
   // Handle route simulation from anchor hash changes if any, or standard navigation
   const handleNavigate = (view: string) => {
-    setCurrentView(view);
+    const path = getRoute(view === "home" ? "/" : "/" + view);
+    if (path !== currentPath) window.history.pushState(null, "", path);
+    setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  // Sync hash routing if user opens with simple query anchors
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (["home", "how-it-works", "ecosystem", "releases", "examples", "get-started"].includes(hash)) {
-        setCurrentView(hash);
+    const syncRoute = () => {
+      const url = new URL(window.location.href);
+      const legacy = getRoute("/" + url.hash.slice(1));
+      if (url.pathname === "/" && legacy !== "/") {
+        window.history.replaceState(null, "", legacy + url.search);
+        setCurrentPath(legacy);
+      } else {
+        setCurrentPath(getRoute(url.pathname));
       }
     };
-
-    window.addEventListener("hashchange", handleHashChange);
-    handleHashChange(); // Run once on startup
-
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("hashchange", syncRoute);
+    syncRoute();
+    return () => {
+      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("hashchange", syncRoute);
+    };
   }, []);
+  useEffect(() => updatePageHead(currentPath), [currentPath]);
 
   return (
     <div id="tigrbl-com-root" className="min-h-screen bg-[#0A0A0B] text-slate-200 font-sans antialiased flex flex-col justify-between selection:bg-orange-600/30 selection:text-orange-300">
-      {/* Dynamic SEO, Open Graph & JSON-LD metadata engine */}
-      <SEO currentView={currentView} />
-
       {/* Global Responsive Navigation Header */}
       <Header currentView={currentView} onNavigate={handleNavigate} />
 
