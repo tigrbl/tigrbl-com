@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "check": "tsc --noEmit",
     "preview": "vite preview --host 0.0.0.0",
     "docker:build": "docker compose build tigrbl-com",
@@ -16,6 +16,7 @@
     "proxy:target-check": "node scripts/validate-proxy-target.mjs"
   },
   "dependencies": {
+    "@mdwrk/structured-data": "0.3.0",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
     "lucide-react": "^0.546.0",
