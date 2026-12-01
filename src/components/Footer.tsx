@@ -21,9 +21,13 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Column 1: Brand Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded bg-orange-600 flex items-center justify-center">
-                <span className="font-display font-black text-white italic text-[11px]">T</span>
-              </div>
+              <img
+                src="/assets/brand/tigrbl/tigrbl-site-mark.png"
+                alt=""
+                width={24}
+                height={24}
+                className="h-6 w-6 shrink-0 rounded"
+              />
               <span className="font-display font-bold text-white tracking-tight">
                 TIGRBL ASGI
               </span>

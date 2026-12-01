@@ -45,10 +45,13 @@ export function Header({ currentView, onNavigate }: HeaderProps) {
               }}
               className="flex items-center gap-2.5 cursor-pointer focus:outline-none"
             >
-              {/* Custom SVG Tigrbl logo based on the Design HTML */}
-              <div className="w-8 h-8 bg-orange-600 rounded flex items-center justify-center font-black text-white italic text-base shadow-md shadow-orange-900/20">
-                T
-              </div>
+              <img
+                src="/assets/brand/tigrbl/tigrbl-site-mark.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-md"
+              />
               <div className="flex flex-col items-start leading-none">
                 <span className="font-display font-extrabold text-lg text-white tracking-tight">
                   TIGRBL
