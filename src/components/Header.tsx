@@ -46,7 +46,7 @@ export function Header({ currentView, onNavigate }: HeaderProps) {
               className="flex items-center gap-2.5 cursor-pointer focus:outline-none"
             >
               <img
-                src="/assets/brand/tigrbl/tigrbl-site-mark.png"
+                src="/assets/brand/tigrbl/tigrbl-site-mark.png?v=2"
                 alt=""
                 width={36}
                 height={36}

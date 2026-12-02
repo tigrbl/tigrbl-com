@@ -22,7 +22,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
               <img
-                src="/assets/brand/tigrbl/tigrbl-site-mark.png"
+                src="/assets/brand/tigrbl/tigrbl-site-mark.png?v=2"
                 alt=""
                 width={24}
                 height={24}
