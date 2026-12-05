@@ -12,6 +12,7 @@ import { EcosystemView } from "./components/EcosystemView";
 import { ReleasesView } from "./components/ReleasesView";
 import { GetStartedView } from "./components/GetStartedView";
 import { ExamplesView } from "./components/ExamplesView";
+import { ContactView } from "./components/ContactView";
 import { routes, updatePageHead } from "./siteMetadata";
 
 function getRoute(path: string) {
@@ -65,6 +66,7 @@ export default function App({ initialPath = typeof window === "undefined" ? "/" 
         {currentView === "releases" && <ReleasesView />}
         {currentView === "examples" && <ExamplesView />}
         {currentView === "get-started" && <GetStartedView />}
+        {currentView === "contact" && <ContactView />}
       </main>
 
       {/* Standardized Verified Footer */}
