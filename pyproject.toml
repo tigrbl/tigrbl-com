@@ -5,6 +5,17 @@ requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
+contact = [
+    "cursemx-client==0.2.0",
+    "email-validator==2.2.0",
+    "fastapi==0.115.14",
+    "uvicorn==0.34.3",
+]
+contact-test = [
+    { include-group = "contact" },
+    "httpx",
+    "pytest",
+]
 dev = [
     "wyrmctl==0.4.6",
 ]

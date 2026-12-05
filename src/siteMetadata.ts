@@ -18,6 +18,7 @@ function tags(title: string, description: string, canonical: string, article: bo
 }
 
 const titles = {
+  "/contact": ["Contact Us — Tigrbl", "Send the Tigrbl team a message."],
   "/": ["Tigrbl — Schema-First ASGI Python Framework", "Define API operations once and project them across REST, JSON-RPC, SSE, and WebSocket."],
   "/how-it-works": ["Technical Architecture — Tigrbl", "Explore how Tigrbl authors, describes, plans, and executes API operations."],
   "/ecosystem": ["Package Ecosystem — Tigrbl", "Explore the framework layers, operation packs, engine plugins, and client tools."],
@@ -36,7 +37,7 @@ export function routeMetadata(path: string) {
   const nodes = [
     organizationNode({ id: orgId, name: "Tigrbl", url: origin + "/", sameAs: ["https://github.com/tigrbl"] }),
     webSiteSchema({ id: siteId, name: "Tigrbl", url: origin + "/" }),
-    { "@type": "WebPage", "@id": canonical + "#webpage", name: title, description, url: canonical, isPartOf: { "@id": siteId } },
+    { "@type": route === "/contact" ? "ContactPage" : "WebPage", "@id": canonical + "#webpage", name: title, description, url: canonical, isPartOf: { "@id": siteId } },
   ];
   if (route === "/") {
     const release = RELEASES.find((item) => item.isRecommended) || RELEASES[0];

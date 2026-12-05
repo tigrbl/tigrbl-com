@@ -47,6 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Framework Map
             </h4>
             <ul className="space-y-2 text-xs">
+              <li><a className="hover:text-orange-400" href="/contact">Contact Us</a></li>
               <li>
                 <button onClick={() => onNavigate("home")} className="hover:text-orange-400 cursor-pointer text-left">
                   Product Overview

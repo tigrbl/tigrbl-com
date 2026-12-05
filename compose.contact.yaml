@@ -1,0 +1,18 @@
+services:
+  tigrbl-contact:
+    build:
+      context: .
+      dockerfile: Dockerfile.contact
+    restart: unless-stopped
+    environment:
+      TIGRBL_COM_CONTACT_FROM: ${TIGRBL_COM_CONTACT_FROM:-}
+      TIGRBL_COM_CONTACT_TO: ${TIGRBL_COM_CONTACT_TO:-}
+      TIGRBL_COM_CONTACT_RELAY_KEY: ${TIGRBL_COM_CONTACT_RELAY_KEY:-}
+      TIGRBL_DEV_CONTACT_FROM: ${TIGRBL_DEV_CONTACT_FROM:-}
+      TIGRBL_DEV_CONTACT_TO: ${TIGRBL_DEV_CONTACT_TO:-}
+      TIGRBL_DEV_CONTACT_RELAY_KEY: ${TIGRBL_DEV_CONTACT_RELAY_KEY:-}
+    networks:
+      private:
+      contact-egress:
+networks:
+  contact-egress:

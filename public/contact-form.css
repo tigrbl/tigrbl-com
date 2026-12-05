@@ -1,0 +1,18 @@
+.contact-page { width: min(100% - 2.5rem, 44rem); margin-inline: auto; padding-block: clamp(2rem, 8vw, 6rem); }
+.contact-page h1 { font-weight: 750; font-size: clamp(2rem, 6vw, 3.5rem); }
+.contact-form { display: grid; gap: 1rem; max-width: 36rem; margin-block: 1.5rem; }
+.contact-form label { display: grid; gap: .35rem; font-weight: 600; }
+.contact-form input, .contact-form textarea, .contact-form button {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  background: transparent;
+  padding: .65rem .8rem;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form button { justify-self: start; font-weight: 650; }
+.contact-form button:disabled { opacity: .6; }
+.contact-form :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.contact-form p:empty { position: absolute; }

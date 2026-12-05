@@ -25,6 +25,7 @@ jobs:
           enable-cache: true
       - run: npm ci
       - run: uv sync --frozen --dev
+      - run: uv run --locked --group contact-test python -m pytest -q
       - run: npm run check
       - run: npm run build
       - run: npm run routing:validate
